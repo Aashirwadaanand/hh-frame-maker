@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Semantic Design Tokens for HH Goa 2026 Poster Theme */
+  --hh-green: #04241c;   /* Deep forest green canvas background */
+  --hh-yellow: #f5be18;  /* Warm golden poster yellow */
+  --hh-pink: #ec4899;    /* Electric poster pink accent */
+  --hh-cream: #faf9f6;   /* Sand/Cream text color */
+  --hh-black: #020d09;   /* Ultra-deep midnight green-black */
+}
+
+@theme {
+  --color-hh-green: var(--hh-green);
+  --color-hh-yellow: var(--hh-yellow);
+  --color-hh-pink: var(--hh-pink);
+  --color-hh-cream: var(--hh-cream);
+  --color-hh-black: var(--hh-black);
+
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Oswald", "Arial Condensed", sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--hh-green);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hh-yellow);
+  border-radius: 0px;
+}
+
+body {
+  background-color: var(--hh-green);
+  color: var(--hh-cream);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle printed paper grain texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: radial-gradient(circle, var(--hh-cream) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+
+/* Structural Symmetrical Frames */
+.poster-frame {
+  position: relative;
+  border: 4px double var(--hh-yellow);
+  padding: 1rem;
+}
+
+.poster-frame-inner {
+  border: 1px solid rgba(245, 190, 24, 0.3);
+  padding: 1.5rem;
+}
+
+/* Corner motifs */
+.corner-ornament-tl, .corner-ornament-tr, .corner-ornament-bl, .corner-ornament-br {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--hh-yellow);
+  z-index: 10;
+}
+.corner-ornament-tl { top: -4px; left: -4px; border-right: none; border-bottom: none; }
+.corner-ornament-tr { top: -4px; right: -4px; border-left: none; border-bottom: none; }
+.corner-ornament-bl { bottom: -4px; left: -4px; border-right: none; border-top: none; }
+.corner-ornament-br { bottom: -4px; right: -4px; border-left: none; border-top: none; }
+
+/* Grid overlay */
+.poster-grid {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(245, 190, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 190, 24, 0.03) 1px, transparent 1px);
+}
+
+/* Custom styled ranges */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(250, 249, 246, 0.1);
+  height: 4px;
+  border-radius: 0px;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 0px;
+  background: var(--hh-yellow);
+  border: 2px solid var(--hh-black);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Specific color for Pan Y slider handle */
+.pan-y-slider::-webkit-slider-thumb {
+  background: var(--hh-pink) !important;
+}
+
